@@ -12,10 +12,10 @@
 [node name="CharacterBody3d" type="CharacterBody3D" parent="."]
 script = ExtResource("1_3vyb7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3d"]
+[node name="Collision" type="CollisionShape3D" parent="CharacterBody3d"]
 shape = SubResource("CapsuleShape3D_u8vuu")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3d/CollisionShape3D"]
+[node name="Mesh" type="MeshInstance3D" parent="CharacterBody3d/Collision"]
 mesh = SubResource("CapsuleMesh_u8vuu")
 skeleton = NodePath("../..")
 

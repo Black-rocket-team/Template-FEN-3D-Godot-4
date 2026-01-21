@@ -68,9 +68,28 @@ func check_health_status() -> void:
 	if current_health == 0:
 		die()
 
+
 func die() -> void:
 	print("Character has died")
-	await get_tree().create_timer(10.0).timeout
+	var ragdoll = RigidBody3D.new()
+	ragdoll.transform = global_transform
+	ragdoll.mass = 1
+	ragdoll.gravity_scale = 1
+	var capsule_shape = CapsuleShape3D.new()
+	var collision = CollisionShape3D.new()
+	collision.shape = capsule_shape
+	ragdoll.add_child(collision)
+	if $Collision/Mesh:
+		ragdoll.add_child($Collision/Mesh.duplicate())
+	if $Camera3D:
+		var cam = $Camera3D
+		cam.get_parent().remove_child(cam)
+		ragdoll.add_child(cam)
+		cam.transform = cam.transform
+	get_parent().add_child(ragdoll)
+	queue_free()
+
+	await get_tree().create_timer(5.0).timeout
 	get_tree().reload_current_scene()
 
 # fall death
