@@ -1,59 +1,16 @@
-<<<<<<< HEAD
-[gd_scene load_steps=7 format=3 uid="uid://bh0byj4yjknop"]
-
-[ext_resource type="PackedScene" uid="uid://b262lh50l2281" path="res://scenes/player.tscn" id="1_errlg"]
-[ext_resource type="Script" uid="uid://ckfutkbw3tvdo" path="res://scripts/chest_test_interact.gd" id="2_bl13t"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ij1v8"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_errlg"]
-=======
 [gd_scene format=3 uid="uid://bh0byj4yjknop"]
 
 [ext_resource type="PackedScene" uid="uid://b262lh50l2281" path="res://scenes/player.tscn" id="1_errlg"]
 [ext_resource type="Texture2D" uid="uid://vxpnjfjom51e" path="res://images/Easter eggs(optional)/castluno.jpg" id="2_74lek"]
-[ext_resource type="Script" uid="uid://ckfutkbw3tvdo" path="res://scripts/chest_test_interact.gd" id="2_bl13t"]
+[ext_resource type="Script" uid="uid://dmy1fegj7jjda" path="res://scripts/chest_test_interact.gd" id="2_bl13t"]
 [ext_resource type="PackedScene" uid="uid://doxej0wquxjof" path="res://models/Text 3d/Welcome to Test Playground.gltf" id="4_j5jx5"]
-[ext_resource type="Texture2D" uid="uid://b171vbdfhe8kn" path="res://images/Skyboxs(optional)/Sky.png" id="5_j5jx5"]
+[ext_resource type="Texture2D" uid="uid://bcvdjdokfjmyv" path="res://images/Skyboxs(optional)/Sky.png" id="5_j5jx5"]
 [ext_resource type="PackedScene" uid="uid://bt12earqfd6vv" path="res://models/board.glb" id="5_lpvoh"]
 [ext_resource type="PackedScene" uid="uid://vigrjb4oniud" path="res://scenes/NPC.tscn" id="7_at5dv"]
->>>>>>> 8ccce45 (update)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_errlg"]
 size = Vector3(0.9996948, 1.0008963, 1.016449)
 
-<<<<<<< HEAD
-[sub_resource type="BoxMesh" id="BoxMesh_iyx0m"]
-
-[node name="Node3D" type="Node3D"]
-
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(9.996153, 0, 0, 0, 1, 0, 0, 0, 7.838814, 0, 0, 0)
-shape = SubResource("BoxShape3D_ij1v8")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D"]
-transform = Transform3D(1.0045803, 0, 0, 0, 1, 0, 0, 0, 0.9858157, 0, 0, 0)
-mesh = SubResource("BoxMesh_errlg")
-skeleton = NodePath("../../..")
-
-[node name="Area3D" type="Area3D" parent="."]
-script = ExtResource("2_bl13t")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5288744, 1.6291275, -3.2340903)
-shape = SubResource("BoxShape3D_errlg")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.528722, 1.6354046, -3.2388358)
-layers = 2
-mesh = SubResource("BoxMesh_iyx0m")
-skeleton = NodePath("")
-
-[node name="Player" parent="." instance=ExtResource("1_errlg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5382824, 0)
-=======
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lpvoh"]
 albedo_texture = ExtResource("2_74lek")
 
@@ -77,7 +34,7 @@ sky = SubResource("Sky_at5dv")
 [node name="Node3D" type="Node3D" unique_id=2072238404]
 
 [node name="Player" parent="." unique_id=1724600349 instance=ExtResource("1_errlg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5382824, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2108045, 0)
 
 [node name="Map" type="Node3D" parent="." unique_id=190748727]
 
@@ -135,5 +92,4 @@ transform = Transform3D(1, 0, 0, 0, 0.9095193, 0.4156618, 0, -0.4156618, 0.90951
 shadow_enabled = true
 
 [node name="Node3D" parent="." unique_id=281085984 instance=ExtResource("7_at5dv")]
-transform = Transform3D(-0.13109723, 0, 0.9913696, 0, 1, 0, -0.9913696, 0, -0.13109723, 19.659414, 3.2778323, 2.219822)
->>>>>>> 8ccce45 (update)
+transform = Transform3D(-0.13109723, 0, 0.9913696, 0, 1, 0, -0.9913696, 0, -0.13109723, 19.659414, 3.9383175, 2.219822)

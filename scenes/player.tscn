@@ -1,46 +1,11 @@
-<<<<<<< HEAD
-[gd_scene load_steps=5 format=3 uid="uid://b262lh50l2281"]
-
-[ext_resource type="Script" uid="uid://c32ffkv6lej3g" path="res://scripts/Player.gd" id="1_3vyb7"]
-[ext_resource type="PackedScene" uid="uid://qok3qi5a3ova" path="res://models/Human.glb" id="2_g2els"]
-=======
 [gd_scene format=3 uid="uid://b262lh50l2281"]
 
-[ext_resource type="Script" uid="uid://djdao4lqc42ye" path="res://scripts/Player.gd" id="1_3vyb7"]
->>>>>>> 8ccce45 (update)
+[ext_resource type="Script" uid="uid://b71ic426cojcv" path="res://scripts/Player.gd" id="1_3vyb7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_u8vuu"]
 
-<<<<<<< HEAD
-[node name="Player" type="Node3D"]
-
-[node name="CharacterBody3d" type="CharacterBody3D" parent="."]
-script = ExtResource("1_3vyb7")
-
-[node name="Collision" type="CollisionShape3D" parent="CharacterBody3d"]
-shape = SubResource("CapsuleShape3D_u8vuu")
-
-[node name="Mesh" type="MeshInstance3D" parent="CharacterBody3d/Collision"]
-mesh = SubResource("CapsuleMesh_u8vuu")
-skeleton = NodePath("../..")
-
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3d"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51385653, -0.24962541)
-
-[node name="RayCast3D" type="RayCast3D" parent="CharacterBody3d/Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 0.007094554, -0.9728692, 0, 0.96094865, 0.0071825585, 0, -0.053243488, -0.24218968)
-collide_with_areas = true
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="CharacterBody3d"]
-
-[node name="NoInteractSound" type="AudioStreamPlayer3D" parent="CharacterBody3d"]
-
-[node name="Human" parent="CharacterBody3d" instance=ExtResource("2_g2els")]
-transform = Transform3D(0.09129145, 0, 0, 0, 0.098923706, 0, 0, 0, 0.100921646, 0, -0.96645, 0)
-visible = false
-=======
 [node name="Player" type="Node3D" unique_id=1563949306]
 
 [node name="CharacterBody3d" type="CharacterBody3D" parent="." unique_id=709988105]
@@ -54,7 +19,7 @@ mesh = SubResource("CapsuleMesh_u8vuu")
 skeleton = NodePath("../..")
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3d" unique_id=628278143]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.616141, -0.41120598)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.616141, -0.35287076)
 
 [node name="RayCast3D" type="RayCast3D" parent="CharacterBody3d/Camera3D" unique_id=1602305761]
 transform = Transform3D(1, 0, 0, 0, 0.007094554, -0.9728692, 0, 0.96094865, 0.0071825585, 0, -0.053243488, -0.09424451)
@@ -63,4 +28,12 @@ collide_with_areas = true
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="CharacterBody3d" unique_id=1729423363]
 
 [node name="NoInteractSound" type="AudioStreamPlayer3D" parent="CharacterBody3d" unique_id=1575797730]
->>>>>>> 8ccce45 (update)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody3d" unique_id=833031403]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CharacterBody3d/CanvasLayer" unique_id=1904825164]
+offset_left = 4.0
+offset_top = 464.0
+offset_right = 189.0
+offset_bottom = 647.0
+fill_mode = 1
