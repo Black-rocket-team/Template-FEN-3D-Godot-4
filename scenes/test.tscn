@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [gd_scene load_steps=7 format=3 uid="uid://bh0byj4yjknop"]
 
 [ext_resource type="PackedScene" uid="uid://b262lh50l2281" path="res://scenes/player.tscn" id="1_errlg"]
@@ -6,10 +7,22 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_ij1v8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_errlg"]
+=======
+[gd_scene format=3 uid="uid://bh0byj4yjknop"]
+
+[ext_resource type="PackedScene" uid="uid://b262lh50l2281" path="res://scenes/player.tscn" id="1_errlg"]
+[ext_resource type="Texture2D" uid="uid://vxpnjfjom51e" path="res://images/Easter eggs(optional)/castluno.jpg" id="2_74lek"]
+[ext_resource type="Script" uid="uid://ckfutkbw3tvdo" path="res://scripts/chest_test_interact.gd" id="2_bl13t"]
+[ext_resource type="PackedScene" uid="uid://doxej0wquxjof" path="res://models/Text 3d/Welcome to Test Playground.gltf" id="4_j5jx5"]
+[ext_resource type="Texture2D" uid="uid://b171vbdfhe8kn" path="res://images/Skyboxs(optional)/Sky.png" id="5_j5jx5"]
+[ext_resource type="PackedScene" uid="uid://bt12earqfd6vv" path="res://models/board.glb" id="5_lpvoh"]
+[ext_resource type="PackedScene" uid="uid://vigrjb4oniud" path="res://scenes/NPC.tscn" id="7_at5dv"]
+>>>>>>> 8ccce45 (update)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_errlg"]
 size = Vector3(0.9996948, 1.0008963, 1.016449)
 
+<<<<<<< HEAD
 [sub_resource type="BoxMesh" id="BoxMesh_iyx0m"]
 
 [node name="Node3D" type="Node3D"]
@@ -40,3 +53,87 @@ skeleton = NodePath("")
 
 [node name="Player" parent="." instance=ExtResource("1_errlg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5382824, 0)
+=======
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lpvoh"]
+albedo_texture = ExtResource("2_74lek")
+
+[sub_resource type="BoxMesh" id="BoxMesh_iyx0m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ij1v8"]
+size = Vector3(0.93551636, 0.9321289, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_errlg"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_lpvoh"]
+panorama = ExtResource("5_j5jx5")
+
+[sub_resource type="Sky" id="Sky_at5dv"]
+sky_material = SubResource("PanoramaSkyMaterial_lpvoh")
+
+[sub_resource type="Environment" id="Environment_jcd4p"]
+background_mode = 2
+sky = SubResource("Sky_at5dv")
+
+[node name="Node3D" type="Node3D" unique_id=2072238404]
+
+[node name="Player" parent="." unique_id=1724600349 instance=ExtResource("1_errlg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5382824, 0)
+
+[node name="Map" type="Node3D" parent="." unique_id=190748727]
+
+[node name="Welcome to Test Playground" parent="Map" unique_id=557425915 instance=ExtResource("4_j5jx5")]
+transform = Transform3D(0.052835703, 0, 0, 0, 0.041793875, -0.0043889256, 0, 0.0133493785, 0.013740729, 0, 6.3067455, -8.164006)
+
+[node name="Cube" type="Area3D" parent="Map" unique_id=1529492898]
+script = ExtResource("2_bl13t")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Cube" unique_id=1092539969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5288744, 1.6291275, -3.2340903)
+shape = SubResource("BoxShape3D_errlg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Cube/CollisionShape3D" unique_id=1758367992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00015258789, 0.0062770844, -0.0047454834)
+layers = 2
+material_override = SubResource("StandardMaterial3D_lpvoh")
+mesh = SubResource("BoxMesh_iyx0m")
+skeleton = NodePath("")
+
+[node name="Platform" type="StaticBody3D" parent="Map" unique_id=224608536]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Platform" unique_id=128805465]
+transform = Transform3D(58.670815, 0, 0, 0, 0.35000002, 0, 0, 0, 49.49485, 0, 0, 0)
+shape = SubResource("BoxShape3D_ij1v8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Map/Platform/CollisionShape3D" unique_id=1101554798]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 0.9999998, 0, 0, 0)
+mesh = SubResource("BoxMesh_errlg")
+skeleton = NodePath("../../../..")
+
+[node name="Board" type="StaticBody3D" parent="Map" unique_id=548117401]
+transform = Transform3D(0.05511579, 0, 0, 0, 7.8715377, 0, 0, 0, -0.05053017, 2.4597335, 5.043977, 0)
+
+[node name="board" parent="Map/Board" unique_id=562368753 instance=ExtResource("5_lpvoh")]
+transform = Transform3D(5.9029093, 0, 0, 0, 0.03001879, 0, 0, 0, -8.128135, 293.70175, -0.5165976, 430.1766)
+
+[node name="Label3D" type="Label3D" parent="Map/Board/board" unique_id=1149061502]
+transform = Transform3D(6.112097, 0, 0, 0, 6.523918, 0, 0, 0, 0.2288456, 0.10782623, 16.776783, 1.1972046)
+text = "Thanks for help with problems"
+
+[node name="Label3D2" type="Label3D" parent="Map/Board/board" unique_id=1329303498]
+transform = Transform3D(5.5992618, 0, 0, 0, 5.322656, 0, 0, 0, -0.123029456, -8.003437, 14.568306, 1.0205841)
+text = "dvector"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/Board" unique_id=537611758]
+transform = Transform3D(135.64108, 0, 0, 0, 0.59790516, 0, 0, 0, 14.562577, 293.35382, -0.13963872, 429.4363)
+shape = SubResource("BoxShape3D_ij1v8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Map" unique_id=100941792]
+environment = SubResource("Environment_jcd4p")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Map" unique_id=1220313775]
+transform = Transform3D(1, 0, 0, 0, 0.9095193, 0.4156618, 0, -0.4156618, 0.9095193, 16.90885, 28.565342, 29.902384)
+shadow_enabled = true
+
+[node name="Node3D" parent="." unique_id=281085984 instance=ExtResource("7_at5dv")]
+transform = Transform3D(-0.13109723, 0, 0.9913696, 0, 1, 0, -0.9913696, 0, -0.13109723, 19.659414, 3.2778323, 2.219822)
+>>>>>>> 8ccce45 (update)

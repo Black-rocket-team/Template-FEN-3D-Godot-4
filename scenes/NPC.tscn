@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://vigrjb4oniud"]
+
+[ext_resource type="Script" uid="uid://brtp4nqsc03fn" path="res://scripts/npc.gd" id="1_3gvst"]
+[ext_resource type="Texture2D" uid="uid://crn86ir408gcd" path="res://images/icon.svg" id="2_6xvi5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2qkhh"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_6xvi5"]
+
+[node name="Node3D" type="Node3D" unique_id=281085984]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1573969591]
+script = ExtResource("1_3gvst")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=362066746]
+shape = SubResource("CapsuleShape3D_2qkhh")
+
+[node name="Sprite3D" type="Sprite3D" parent="CharacterBody3D/CollisionShape3D" unique_id=183551453]
+transform = Transform3D(-0.7528797, 0, 0.04018433, 0, 1.5845535, 9.313226e-10, -0.06029748, 0, -0.5017452, 0, 1.1641532e-10, 0)
+billboard = 2
+texture = ExtResource("2_6xvi5")
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=337898996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41208893, -0.47691417)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="CharacterBody3D" unique_id=405996132]
+navigation_mesh = SubResource("NavigationMesh_6xvi5")
